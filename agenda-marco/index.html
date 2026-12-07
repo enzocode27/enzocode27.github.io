@@ -82,7 +82,7 @@ main{max-width:1240px;margin:0 auto;padding:32px 24px 48px}
 .evr .b{display:flex;flex-direction:column;padding:12px 0;cursor:pointer}
 .evr .tt{display:flex;align-items:center;gap:8px;font-weight:600}
 .panel .evr:last-child{border-bottom:0}
-.evr .dot{width:10px;height:10px}
+.evr .dot{width:12px;height:12px}
 .evr .ss{color:var(--ink2);font-size:14px;padding-left:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .evr:hover .tt{color:var(--acc)}
 .evr.done .t,.evr.done .tt{color:var(--mut);text-decoration:line-through}
@@ -175,10 +175,12 @@ details.msg pre{white-space:pre-wrap;font:14px/1.5 Figtree,sans-serif;background
 .cell .dn{font-size:13px;font-weight:500;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;font-variant-numeric:tabular-nums}
 .cell.today .dn{background:var(--acc);color:#fff}
 .cell.sel{box-shadow:inset 0 0 0 1.5px var(--ink)}
-.cell .ch{display:block;font-size:12px;line-height:18px;padding:0 6px;border-radius:4px;background:color-mix(in srgb,var(--c) 14%,#fff);color:color-mix(in srgb,var(--c) 60%,#000);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell .ch{display:block;position:relative;padding-left:18px!important;font-size:12px;line-height:18px;padding:0 6px;border-radius:4px;background:color-mix(in srgb,var(--c) 14%,#fff);color:color-mix(in srgb,var(--c) 60%,#000);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell .ch::before{content:"";position:absolute;left:5px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--c)}
 .cell .ch.done{color:var(--mut);text-decoration:line-through}
 .cell .more{font-size:12px;color:var(--mut)}
-.dots{display:none;gap:4px;flex-wrap:wrap}
+.dots{display:none;gap:4px;flex-wrap:wrap;margin-top:2px}
+.dots .dot{width:12px;height:12px}
 .legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px;font-size:13px;color:var(--ink2)}
 .legend span{display:flex;align-items:center;gap:8px}
 .wa-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.75fr);gap:24px;align-items:start}
