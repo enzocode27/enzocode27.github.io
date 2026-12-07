@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="only light">
 <title>Agenda preventivi Marco</title>
-<meta name="claude:search" content="Demo di un'agenda per un installatore di tende da sole e ringhiere. Un assistente WhatsApp simulato fa poche domande al cliente, il preventivo indicativo si calcola da solo con materiali, manodopera, carburante e piano, e l'installatore lo approva e fissa sopralluogo e installazione. Include tabellone dei preventivi per stato, calendario con promemoria di acquisto materiale e impostazioni del listino.">
+<meta name="claude:search" content="Demo di un'agenda per un installatore di tende da sole e ringhiere. Un assistente WhatsApp simulato fa poche domande al cliente, il preventivo indicativo si calcola da solo con materiali, manodopera, carburante e piano, e l'installatore lo approva e fissa sopralluogo e installazione. Dalla pagina principale ogni riquadro apre la lista dei preventivi in quello stato; include calendario con promemoria di acquisto materiale e impostazioni del listino.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
@@ -101,7 +101,15 @@ main{max-width:1240px;margin:0 auto;padding:32px 24px 48px}
 .empty{color:var(--mut);padding:16px 0;margin:0}
 .inp{height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:16px;width:100%}
 textarea.inp{height:auto;padding:12px}
-.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}
+.grid-q{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.grid-q .card{margin:0}
+.back{display:inline-flex;align-items:center;gap:4px;height:36px;color:var(--ink2);text-decoration:none;font-weight:500;margin:-8px 0 12px -4px}
+.back:hover{color:var(--ink)}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:24px;padding:2px}
+.tab{flex:none;display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink2);text-decoration:none;font-weight:500;transition:background-color .15s var(--ease)}
+.tab .num{color:var(--mut);font-weight:400}
+.tab[aria-selected=true]{background:color-mix(in srgb,var(--c) 13%,#fff);border-color:color-mix(in srgb,var(--c) 40%,#fff);color:color-mix(in srgb,var(--c) 72%,#000)}
+.tab[aria-selected=true] .num{color:inherit}
 .colq h3{display:flex;align-items:center;gap:8px;padding:0 4px 12px;font-weight:500}
 .colq{background:color-mix(in srgb,var(--c) 6%,var(--bg));border-radius:14px;padding:12px}
 .colq h3 .num{margin-left:auto;color:var(--mut);font-weight:400}
@@ -111,7 +119,8 @@ textarea.inp{height:auto;padding:12px}
 .card b{font-weight:500;font-size:15px}
 .card .tot{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
 .card .d{font-size:14px;color:var(--ink2)}
-.card .m{font-size:13px;color:var(--mut);display:flex;justify-content:space-between;gap:8px;margin-top:4px}
+.card .m{font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;margin-top:4px}
+.card .m span{white-space:nowrap}
 .card .m .warn{color:var(--amber)}
 .colq .empty{padding:0 4px;font-size:13px}
 dialog{border:0;border-radius:16px;padding:0;width:min(960px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--card);color:var(--ink);box-shadow:0 24px 64px rgb(0 0 0/.24)}
@@ -237,7 +246,6 @@ details.msg pre{white-space:pre-wrap;font:14px/1.5 Figtree,sans-serif;background
     <div class="brand">Agenda di Marco</div>
     <nav id="nav" aria-label="Sezioni">
       <a href="#oggi">Oggi</a>
-      <a href="#preventivi">Preventivi</a>
       <a href="#calendario">Calendario</a>
       <a href="#whatsapp">WhatsApp</a>
       <a href="#impostazioni">Impostazioni</a>
@@ -465,23 +473,28 @@ function vOggi(){
   const T=todos(),nOggi=occ(rel(0),rel(0)).length;
   $('#v-oggi').innerHTML=`
   <div class="head"><div><h1>${cap(flong(rel(0)))}</h1><p>${T.length===1?'1 cosa':T.length+' cose'} da fare · <a href="#calendario">${nOggi===1?'1 impegno':nOggi+' impegni'} oggi in calendario</a></p></div></div>
-  <div class="stats">${STATI.map(([k,l])=>`<button class="stat s-${k}" data-act="goto" data-id="preventivi"><span class="pill"><i class="dot"></i>${l}</span><span class="big">${by(k).length}</span><span class="sub">${sub[k]}</span></button>`).join('')}</div>
+  <div class="stats">${STATI.map(([k,l])=>`<button class="stat s-${k}" data-act="goto" data-id="${k}"><span class="pill"><i class="dot"></i>${l}</span><span class="big">${by(k).length}</span><span class="sub">${sub[k]}</span></button>`).join('')}</div>
   <div class="sec" style="border:0"><h2>Da fare</h2><span class="sub">si aggiorna da solo</span></div>
   ${T.length?`<div class="panel"><ul class="list">${T.map(x=>`<li><button data-act="${x.a}" data-id="${x.id}"><span class="pill" style="--c:${x.c}">${x.tag}</span><span><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span><span class="go">Apri${ic('r')}</span></button></li>`).join('')}</ul></div>`:'<div class="panel"><p class="empty">Niente in sospeso</p></div>'}`;
 }
 
 let filtro='';
+let lista='controllo';
 function vPrev(){
-  const f=filtro.toLowerCase();
-  const list=st.quotes.filter(q=>!f||(q.cliente+' '+q.comune+' '+describe(q)+' '+q.num).toLowerCase().includes(f));
-  const card=q=>{const r=R(q);let m=`${relL(q.creato)}`,w='';
-    if(q.stato==='inviato'){const g=-diff(q.inviato);if(g>=S().richiamoGiorni)w=`da richiamare`;m=`inviata ${relL(q.inviato)}`}
+  const f=filtro.toLowerCase(),k=lista,lab=STATI.find(x=>x[0]===k)[1];
+  const all=st.quotes.filter(q=>q.stato===k),list=all.filter(q=>!f||(q.cliente+' '+q.comune+' '+describe(q)+' '+q.num).toLowerCase().includes(f));
+  const card=q=>{const r=R(q);let m=`ricevuta ${relL(q.creato)}`,w='';
+    if(q.stato==='inviato'){const g=-diff(q.inviato);if(g>=S().richiamoGiorni)w=`da richiamare, ${g} giorni`;m=`inviata ${relL(q.inviato)}`}
     if(q.stato==='confermato'){m=q.lavoro?`installazione ${fdate(q.lavoro.data)}`:q.sop?`sopralluogo ${fdate(q.sop.data)}`:'';if(!q.sop)w='sopralluogo da fissare'}
     if(q.stato==='rifiutato')m=q.motivo||'';
     return `<button class="card" data-act="open-q" data-id="${q.id}"><span class="r"><b>${esc(q.cliente)}</b><span class="tot">${eur(r.tot)}</span></span><span class="d">${esc(describe(q))}</span><span class="m"><span>${esc(q.comune)} · N. ${q.num}</span>${w?`<span class="warn">${w}</span>`:`<span>${esc(m)}</span>`}</span></button>`};
-  $('#v-preventivi').innerHTML=`<div class="head"><div><h1>Preventivi</h1><p>${st.quotes.length} richieste, dalla più recente</p></div>
+  const tot=all.reduce((x,q)=>x+R(q).tot,0);
+  $('#v-preventivi').innerHTML=`<a class="back" href="#oggi">${ic('l')}Oggi</a>
+  <div class="tabs" role="tablist">${STATI.map(([s2,l])=>`<a role="tab" class="tab s-${s2}" href="#${s2}" aria-selected="${s2===k}"><i class="dot"></i>${l}<span class="num">${st.quotes.filter(q=>q.stato===s2).length}</span></a>`).join('')}</div>
+  <div class="head"><div><h1>${lab}</h1><p>${all.length===1?'1 preventivo':all.length+' preventivi'} · ${eur(tot)} in totale</p></div>
   <div style="width:min(280px,100%)"><input class="inp" id="filtro" type="search" placeholder="Cerca" value="${esc(filtro)}" aria-label="Cerca cliente o comune"></div></div>
-  <div class="board">${STATI.map(([k,l])=>{const a=list.filter(q=>q.stato===k);return `<div class="colq s-${k}"><h3><span class="pill"><i class="dot"></i>${l}</span><span class="num">${a.length}</span></h3>${a.map(card).join('')||'<p class="empty">Nessuno</p>'}</div>`}).join('')}</div>`;
+  ${list.length?`<div class="grid-q">${list.map(card).join('')}</div>`:`<div class="panel"><p class="empty">${f?'Nessun risultato':'Nessun preventivo in questo stato'}</p></div>`}`;
+  const tb=$('.tabs'),sel=tb.querySelector('[aria-selected=true]');tb.scrollLeft=sel.offsetLeft-tb.offsetLeft-16;
 }
 
 const cal={m:new Date(t0().getFullYear(),t0().getMonth(),1),sel:rel(0)};
@@ -733,17 +746,17 @@ function renderWA(){
 $('#formC').addEventListener('submit',e=>{e.preventDefault();const i=$('#inC');clientSays(i.value);i.value=''});
 
 /* ---------- routing ---------- */
-const ROUTES=['oggi','preventivi','calendario','whatsapp','impostazioni'];
+const ROUTES=['oggi','preventivi','calendario','whatsapp','impostazioni'],LISTE=['controllo','inviato','confermato','rifiutato'];
 let last='';
 function route(){
-  let v=location.hash.slice(1);if(!ROUTES.includes(v))v='oggi';
+  let v=location.hash.slice(1);if(LISTE.includes(v)){if(lista!==v)filtro='';lista=v;v='preventivi'}else if(!ROUTES.includes(v))v='oggi';
   ROUTES.forEach(r=>$('#v-'+r).hidden=r!==v);
-  document.querySelectorAll('nav a').forEach(a=>{a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
-  const n=st.quotes.filter(q=>q.stato==='controllo').length;$('nav a[href="#preventivi"]').innerHTML='Preventivi'+(n?`<span class="cnt">${n}</span>`:'');
+  document.querySelectorAll('nav a').forEach(a=>{a.getAttribute('href')==='#'+(v==='preventivi'?'oggi':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  const n=st.quotes.filter(q=>q.stato==='controllo').length;$('nav a[href="#oggi"]').innerHTML='Oggi'+(n?`<span class="cnt" aria-label="${n} da controllare">${n}</span>`:'');
   if(v==='oggi')vOggi();if(v==='preventivi')vPrev();if(v==='calendario')vCal();
   if(v==='impostazioni'&&last!=='impostazioni')vSet();
   renderWA();
-  if(v!==last)window.scrollTo(0,0);last=v;
+  const key=v==='preventivi'?lista:v;if(key!==last)window.scrollTo(0,0);last=key;
 }
 
 load();
