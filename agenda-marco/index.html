@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
 <title>Agenda preventivi Marco</title>
 <meta name="claude:search" content="Demo di un'agenda per un installatore di tende da sole e ringhiere. Un assistente WhatsApp simulato fa poche domande al cliente, il preventivo indicativo si calcola da solo con materiali, manodopera, carburante e piano, e l'installatore lo approva e fissa sopralluogo e installazione. Include tabellone dei preventivi per stato, calendario con promemoria di acquisto materiale e impostazioni del listino.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,9 +16,9 @@
    COLOUR graphite neutrals, cobalt awning accent for selection and today, status dots in amber, blue, green, red
    TYPE Figtree 400/500/600, tabular figures
    LAYOUT laptop: four figures, agenda wide left, to-do narrow right; phone: one column, tabs scroll */
-:root{color-scheme:light dark;--bg:light-dark(#fafafa,#141415);--card:light-dark(#ffffff,#19191b);--raised:light-dark(#f2f2f3,#232325);--ink:light-dark(#171717,#ededed);--ink2:light-dark(#525252,#a1a1a6);--mut:light-dark(#6e6e73,#8a8a90);--line:light-dark(rgb(23 23 23/.09),rgb(237 237 237/.09));--acc:light-dark(#1d5fd1,#6a9cf6);--awn2:light-dark(#bcd0f3,#dbe5f7);--amber:light-dark(#b45309,#f5a524);--green:light-dark(#15803d,#4cc38a);--red:light-dark(#dc2626,#e5484d);--teal:light-dark(#0f766e,#2dd4bf);--wa:light-dark(#0b6b5d,#1f2c33);--wabg:light-dark(#ece4da,#0b141a);--win:light-dark(#ffffff,#202c33);--wout:light-dark(#d9fdd3,#005c4b);--ease:cubic-bezier(.22,1,.36,1)}
+:root{color-scheme:light;--bg:light-dark(#fafafa,#141415);--card:light-dark(#ffffff,#19191b);--raised:light-dark(#f2f2f3,#232325);--ink:light-dark(#171717,#ededed);--ink2:light-dark(#525252,#a1a1a6);--mut:light-dark(#6e6e73,#8a8a90);--line:light-dark(rgb(23 23 23/.09),rgb(237 237 237/.09));--acc:light-dark(#1d5fd1,#6a9cf6);--awn2:light-dark(#bcd0f3,#dbe5f7);--amber:light-dark(#b45309,#f5a524);--green:light-dark(#15803d,#4cc38a);--red:light-dark(#dc2626,#e5484d);--teal:light-dark(#0f766e,#2dd4bf);--wa:light-dark(#0b6b5d,#1f2c33);--wabg:light-dark(#ece4da,#0b141a);--win:light-dark(#ffffff,#202c33);--wout:light-dark(#d9fdd3,#005c4b);--ease:cubic-bezier(.22,1,.36,1)}
 :root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 html,body{margin:0}
@@ -38,7 +39,6 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .top{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 .bar{max-width:1240px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;gap:32px}
 .brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:16px;white-space:nowrap}
-.brand .awn{width:32px;border-radius:2px 2px 0 0}
 nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;height:100%;align-items:center}
 nav a{flex:none;display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:8px;color:var(--ink2);text-decoration:none;font-weight:500;transition:background-color .15s var(--ease),color .15s var(--ease)}
 nav a:hover{background:var(--raised);color:var(--ink)}
@@ -226,7 +226,7 @@ table.lst{width:100%;border-collapse:collapse;margin-top:8px}
 <body>
 <header class="top">
   <div class="bar">
-    <div class="brand"><i class="awn" aria-hidden="true"></i>Agenda di Marco</div>
+    <div class="brand">Agenda di Marco</div>
     <nav id="nav" aria-label="Sezioni">
       <a href="#oggi">Oggi</a>
       <a href="#preventivi">Preventivi</a>
