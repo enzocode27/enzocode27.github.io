@@ -247,8 +247,8 @@ details.msg pre{white-space:pre-wrap;font:14px/1.5 Figtree,sans-serif;background
     <nav id="nav" aria-label="Sezioni">
       <a href="#oggi">Oggi</a>
       <a href="#calendario">Calendario</a>
-      <a href="#whatsapp">WhatsApp</a>
       <a href="#impostazioni">Impostazioni</a>
+      <a href="#whatsapp">WhatsApp</a>
     </nav>
   </div>
 </header>
@@ -342,7 +342,7 @@ const MURI={nonso:'Da vedere',cemento:'Cemento',mattoni:'Mattoni',cappotto:'Capp
 const ACC={nonso:'Da vedere',balcone:'Dal balcone',esterno:'Piattaforma dall’esterno'};
 const STATI=[['controllo','Da controllare'],['inviato','In attesa del cliente'],['confermato','Confermati'],['rifiutato','Rifiutati']];
 const ST1={controllo:'Da controllare',inviato:'Stima inviata, in attesa',confermato:'Accettato',rifiutato:'Rifiutato'};
-const TIPOE={lavoro:['Installazione','var(--acc)'],sopralluogo:['Sopralluogo','var(--teal)'],acquisto:['Acquisto materiale','var(--amber)'],promemoria:['Promemoria','var(--purple)']};
+const TIPOE={lavoro:['Installazione','var(--ink)'],sopralluogo:['Sopralluogo','var(--teal)'],acquisto:['Acquisto materiale','var(--amber)'],promemoria:['Promemoria','var(--purple)']};
 const GRUPPI=['Materiali','Manodopera','Trasferta','Maggiorazioni','Extra di Marco'];
 
 let st;
@@ -460,7 +460,7 @@ function todos(){
     if(q.stato==='controllo')T.push({tag:'Da controllare',c:'var(--amber)',t:`Stima per ${q.cliente}`,s:`arrivata ${relL(q.creato)} da WhatsApp · ${eur(R(q).tot)}`,a:'open-q',id:q.id});
     if(q.stato==='inviato'){const g=-diff(q.inviato);if(g>=S().richiamoGiorni)T.push({tag:'Da richiamare',c:'var(--acc)',t:q.cliente,s:`nessuna risposta da ${g} giorni · ${q.tel}`,a:'open-q',id:q.id})}
     if(q.stato==='confermato'&&!q.sop)T.push({tag:'Sopralluogo',c:'var(--teal)',t:`Fissa il sopralluogo da ${q.cliente}`,s:'ha accettato la stima',a:'plan',id:q.id});
-    else if(q.stato==='confermato'&&!q.lavoro&&q.sop.data<=rel(0))T.push({tag:'Installazione',c:'var(--green)',t:`Fissa l'installazione per ${q.cliente}`,s:`sopralluogo fatto ${relL(q.sop.data)}`,a:'plan',id:q.id});
+    else if(q.stato==='confermato'&&!q.lavoro&&q.sop.data<=rel(0))T.push({tag:'Installazione',c:'var(--ink)',t:`Fissa l'installazione per ${q.cliente}`,s:`sopralluogo fatto ${relL(q.sop.data)}`,a:'plan',id:q.id});
   }
   for(const o of occ(rel(0),rel(3)))if(!o.e.fatto&&(o.e.tipo==='acquisto'||o.e.tipo==='promemoria'))T.push({tag:o.e.tipo==='acquisto'?'Materiale':'Promemoria',c:TIPOE[o.e.tipo][1],t:o.e.tipo==='acquisto'?`Compra il materiale per ${o.e.titolo.replace('Materiale per ','')}`:o.e.titolo,s:`${relL(o.d)}${o.e.spesa?` · spesa stimata ${eur(o.e.spesa)}`:o.e.luogo?` · ${o.e.luogo}`:''}`,a:'ev',id:o.e.id});
   return T;
