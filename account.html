@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Flydeck · Account</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<!--
+  FLYDECK — la pagina dei link delle email (17 dicembre 2026)
+  Qui arrivano i link che manda Supabase:
+    - «Reset your password»: si sceglie la password nuova;
+    - la conferma dell'email dopo la registrazione;
+    - un link scaduto o già usato: si spiega cosa fare.
+  Il link porta un gettone nella parte dopo il «#» dell'indirizzo, che non
+  arriva mai a GitHub: lo legge solo questa pagina, lo usa una volta per
+  salvare la password e lo toglie subito dalla barra dell'indirizzo.
+  La chiave qui sotto è la «publishable key» di Supabase, la stessa dell'app:
+  è fatta per stare in pagine pubbliche.
+-->
+<style>
+:root{--fondo:#1A110B;--vetro:rgba(40,26,16,.55);--crema:#F6EEE3;--testo2:rgba(246,238,227,.72);--muto:rgba(246,238,227,.58);--ambra:#F2C36B;--rosso:#E9A08C;--filo:rgba(246,238,227,.10)}
+*{box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{margin:0;min-height:100dvh;background:radial-gradient(120% 80% at 50% 0%,#3A271A 0,#1A110B 60%) var(--fondo);color:var(--crema);
+  font:400 16px/1.5 Jost,'Futura','Avenir Next',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;
+  padding:max(32px,env(safe-area-inset-top)) 16px max(32px,env(safe-area-inset-bottom))}
+main{width:100%;max-width:420px}
+.marchio{margin:0 0 24px;font:600 20px/1 'Bodoni Moda',Didot,Georgia,serif;letter-spacing:.01em;color:var(--testo2)}
+.carta{padding:28px 24px;border-radius:28px;background:var(--vetro);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px var(--filo),0 24px 60px rgba(0,0,0,.40)}
+h1{margin:0;font:600 34px/1.08 'Bodoni Moda',Didot,Georgia,serif;letter-spacing:-.01em;text-wrap:balance}
+p{margin:12px 0 0;color:var(--testo2);text-wrap:pretty}
+form{margin-top:24px;display:flex;flex-direction:column;gap:16px}
+label{display:flex;flex-direction:column;gap:8px;font-weight:500;font-size:15px}
+.campo{position:relative}
+input{width:100%;height:52px;padding:0 52px 0 16px;border-radius:16px;border:1px solid rgba(246,238,227,.18);background:rgba(20,12,7,.55);
+  color:var(--crema);font:inherit;font-size:17px;outline:none;transition:border-color .15s ease-out}
+input:focus{border-color:var(--crema)}
+input[aria-invalid="true"]{border-color:var(--rosso)}
+.vedi{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--testo2);cursor:pointer;
+  display:flex;align-items:center;justify-content:center}
+.vedi svg{width:20px;height:20px;fill:currentColor}
+.vedi:focus-visible{outline:2px solid var(--crema);outline-offset:-2px}
+.aiuto{margin:0;font-size:13px;font-weight:400;color:var(--muto)}
+.errore{margin:0;font-size:14px;color:var(--rosso)}
+.errore:empty{display:none}
+button.cta{height:56px;border:0;border-radius:28px;background:var(--crema);color:#24170E;font:600 17px/1 Jost,'Futura',sans-serif;cursor:pointer;
+  box-shadow:inset 0 1px 0 #fff,0 12px 30px rgba(0,0,0,.35);transition:transform .15s ease-out,opacity .15s ease-out}
+button.cta:active{transform:scale(.97)}
+button.cta:disabled{opacity:.5;cursor:default}
+button.cta:focus-visible{outline:2px solid var(--crema);outline-offset:3px}
+.ok{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:22px;background:rgba(242,195,107,.16);color:var(--ambra);margin-bottom:16px}
+.ok svg{width:22px;height:22px;fill:currentColor}
+.nota{margin-top:24px;font-size:13px;color:var(--muto)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <p class="marchio">Flydeck</p>
+
+  <!-- 1. password nuova -->
+  <section class="carta" id="nuova" hidden aria-labelledby="tNuova">
+    <h1 id="tNuova">Scegli una password nuova</h1>
+    <p id="perChi">Vale per il tuo account Flydeck.</p>
+    <form id="modulo" novalidate>
+      <label for="p1">Password nuova
+        <span class="campo"><input id="p1" type="password" autocomplete="new-password" minlength="6" required aria-describedby="a1 e1">
+          <button type="button" class="vedi" data-vedi="p1" aria-label="Mostra la password" aria-pressed="false"></button></span>
+        <span class="aiuto" id="a1">Almeno 6 caratteri. Meglio una frase che usi solo qui.</span>
+      </label>
+      <label for="p2">Scrivila di nuovo
+        <span class="campo"><input id="p2" type="password" autocomplete="new-password" minlength="6" required aria-describedby="e1">
+          <button type="button" class="vedi" data-vedi="p2" aria-label="Mostra la password" aria-pressed="false"></button></span>
+      </label>
+      <p class="errore" id="e1" role="alert"></p>
+      <button class="cta" id="salva" type="submit">Salva la password</button>
+    </form>
+  </section>
+
+  <!-- 2. fatto -->
+  <section class="carta" id="fatto" hidden aria-labelledby="tFatto">
+    <span class="ok" aria-hidden="true"><svg viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span>
+    <h1 id="tFatto">Password cambiata</h1>
+    <p>Torna nell'app Flydeck ed entra con la password nuova. Questa pagina puoi chiuderla.</p>
+  </section>
+
+  <!-- 3. email confermata -->
+  <section class="carta" id="confermata" hidden aria-labelledby="tConf">
+    <span class="ok" aria-hidden="true"><svg viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span>
+    <h1 id="tConf">Email confermata</h1>
+    <p>Il tuo account è pronto. Torna nell'app Flydeck ed entra con la tua email e la password.</p>
+  </section>
+
+  <!-- 4. link scaduto o non valido -->
+  <section class="carta" id="scaduto" hidden aria-labelledby="tScad">
+    <h1 id="tScad">Questo link non vale più</h1>
+    <p id="perche">I link delle email valgono una volta sola e per poco tempo.</p>
+    <p>Apri l'app Flydeck, tocca «Password dimenticata» e usa il link della mail nuova, l'ultima che ti arriva.</p>
+  </section>
+
+  <p class="nota">Problemi? Scrivici dall'app, nel Profilo.</p>
+</main>
+
+<script>
+(function(){
+'use strict';
+var SERVER = 'https://cpfhnxgupyjazzszoypw.supabase.co';
+var CHIAVE = 'sb_publishable_wsOBDAunq46_HfEtXIJAWw_2gNDepa_';
+var OCCHIO = '<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"/></svg>';
+
+function mostra(id){ ['nuova','fatto','confermata','scaduto'].forEach(function(k){ document.getElementById(k).hidden = (k !== id); }); }
+
+/* Il gettone arriva dopo il «#» (o, se c'è un errore, anche dopo il «?»). */
+var h = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+var q = new URLSearchParams(location.search || '');
+var gettone = h.get('access_token');
+var tipo = h.get('type') || q.get('type') || '';
+var errore = h.get('error_code') || h.get('error') || q.get('error_code') || q.get('error');
+/* Il gettone non resta nella barra dell'indirizzo né nella cronologia. */
+try{ history.replaceState(null, '', location.pathname); }catch(e){}
+
+if(errore){
+  if(/expired/i.test(errore)) document.getElementById('perche').textContent = 'È scaduto: i link delle email valgono per poco tempo, e una volta sola.';
+  mostra('scaduto');
+} else if(gettone && tipo === 'recovery'){
+  mostra('nuova');
+  document.getElementById('p1').focus();
+} else if(gettone && (tipo === 'signup' || tipo === 'email' || tipo === 'invite' || tipo === 'magiclink')){
+  mostra('confermata');
+} else {
+  mostra('scaduto');
+}
+
+document.querySelectorAll('[data-vedi]').forEach(function(b){
+  b.innerHTML = OCCHIO;
+  b.addEventListener('click', function(){
+    var i = document.getElementById(b.getAttribute('data-vedi'));
+    var vede = i.type === 'password';
+    i.type = vede ? 'text' : 'password';
+    b.setAttribute('aria-pressed', String(vede));
+    b.setAttribute('aria-label', vede ? 'Nascondi la password' : 'Mostra la password');
+  });
+});
+
+var modulo = document.getElementById('modulo'), err = document.getElementById('e1'), salva = document.getElementById('salva');
+var p1 = document.getElementById('p1'), p2 = document.getElementById('p2');
+function sbaglio(testo, campo){
+  err.textContent = testo;
+  [p1, p2].forEach(function(i){ i.setAttribute('aria-invalid', String(i === campo)); });
+  if(campo) campo.focus();
+}
+
+function spiega(m){
+  m = String(m || '').toLowerCase();
+  if(m.indexOf('different from the old') >= 0 || m.indexOf('same_password') >= 0) return 'È uguale a quella di prima: scegline una diversa.';
+  if(m.indexOf('pwned') >= 0 || m.indexOf('leaked') >= 0 || m.indexOf('known to be') >= 0) return 'Questa password è finita in una fuga di dati di altri siti: scegline un\'altra.';
+  if(m.indexOf('at least') >= 0 || m.indexOf('weak') >= 0) return 'La password è troppo corta o troppo semplice: almeno 6 caratteri.';
+  if(m.indexOf('expired') >= 0 || m.indexOf('invalid jwt') >= 0 || m.indexOf('session') >= 0) return null;
+  return 'Non sono riuscito a salvarla. Controlla la connessione e riprova.';
+}
+
+modulo.addEventListener('submit', function(ev){
+  ev.preventDefault();
+  if(p1.value.length < 6) return sbaglio('La password deve avere almeno 6 caratteri.', p1);
+  if(p1.value !== p2.value) return sbaglio('Le due password non sono uguali.', p2);
+  sbaglio('', null);
+  salva.disabled = true; salva.textContent = 'Salvo…';
+  fetch(SERVER + '/auth/v1/user', {
+    method: 'PUT',
+    headers: { 'apikey': CHIAVE, 'Authorization': 'Bearer ' + gettone, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ password: p1.value })
+  }).then(function(r){
+    return r.json().catch(function(){ return {}; }).then(function(j){ return { ok: r.ok, j: j }; });
+  }).then(function(x){
+    if(x.ok){ p1.value = p2.value = ''; gettone = null; mostra('fatto'); document.getElementById('tFatto').focus && document.getElementById('tFatto').setAttribute('tabindex','-1'); document.getElementById('tFatto').focus(); return; }
+    var t = spiega(x.j.msg || x.j.message || x.j.error_description || x.j.error_code || x.j.error);
+    if(t === null){ mostra('scaduto'); return; }
+    sbaglio(t, p1);
+  }).catch(function(){
+    sbaglio('Non c\'è connessione. Controlla la rete e riprova.', null);
+  }).then(function(){ salva.disabled = false; salva.textContent = 'Salva la password'; });
+});
+})();
+</script>
+</body>
+</html>
